@@ -1,19 +1,89 @@
-<Window x:Class="McDownload.View.InstanceDeleteDialog" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:i18n="clr-namespace:McDownload.i18n"
-        Title="{i18n:Loc InstanceDeleteDialog, Title}" Width="460" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
-        WindowStyle="None" AllowsTransparency="True" Background="Transparent" FocusManager.FocusedElement="{Binding ElementName=CancelButton}">
-    <Border Background="White" CornerRadius="5" Padding="24" BorderBrush="#D3DDE9" BorderThickness="1">
-        <StackPanel>
-            <TextBlock Text="{i18n:Loc InstanceDeleteDialog, Title}" FontSize="20" FontWeight="SemiBold" Foreground="{StaticResource DangerBrush}"/>
-            <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="260" Margin="0,18,0,0">
-                <StackPanel>
-                    <TextBlock Text="{Binding SelectedInstance.Name}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,12"/>
-                    <TextBlock Text="{Binding DeleteWarning}" TextWrapping="Wrap" Foreground="#65758A" LineHeight="22"/>
+<Window x:Class="McDownload.View.InstanceDeleteDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:McDownload.View"
+        xmlns:i18n="clr-namespace:McDownload.i18n"
+        Style="{StaticResource {x:Type Window}}"
+        Title="{i18n:Loc InstanceDeleteDialog, Title}"
+        Width="492"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        FocusManager.FocusedElement="{Binding ElementName=CancelButton}">
+    <Border Background="Transparent" Padding="16">
+        <Border Background="{StaticResource DialogSurfaceBrush}"
+                BorderBrush="{StaticResource DialogBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="14"
+                Effect="{StaticResource DialogShadow}">
+            <StackPanel>
+            <StackPanel Margin="24,22,24,20">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="38" Height="38"
+                            CornerRadius="10"
+                            Background="{StaticResource DangerTintBrush}"
+                            BorderBrush="{StaticResource DangerBorderBrush}"
+                            BorderThickness="1"
+                            Margin="0,0,14,0">
+                        <Viewbox Width="18" Height="18">
+                            <Path Data="{StaticResource IconTrash}"
+                                  Width="24" Height="24"
+                                  Stroke="{StaticResource DangerTextBrush}"
+                                  StrokeThickness="1.9"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"/>
+                        </Viewbox>
+                    </Border>
+                    <TextBlock Text="{i18n:Loc InstanceDeleteDialog, Title}"
+                               FontSize="19"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               VerticalAlignment="Center"/>
                 </StackPanel>
-            </ScrollViewer>
-            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
-                <Button x:Name="CancelButton" Content="{i18n:Loc InstanceDeleteDialog, Cancel}" IsCancel="True" IsDefault="True" Style="{StaticResource Secondary}" Margin="0,0,10,0"/>
-                <Button x:Name="ConfirmButton" Content="{i18n:Loc InstanceDeleteDialog, ConfirmDelete}" Command="{Binding ConfirmDeleteCommand}" Style="{StaticResource Danger}" Margin="0"/>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="260" Margin="0,18,0,0">
+                    <StackPanel>
+                        <Border Style="{StaticResource CardInset}" Padding="12,10" Margin="0,0,0,12">
+                            <TextBlock Text="{Binding SelectedInstance.Name}"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+                        <TextBlock Text="{Binding DeleteWarning}"
+                                   TextWrapping="Wrap"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   LineHeight="22"/>
+                    </StackPanel>
+                </ScrollViewer>
             </StackPanel>
+
+            <Border Background="{StaticResource ShellBrush}"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="0,1,0,0"
+                    CornerRadius="0,0,13,13"
+                    Padding="24,14">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="CancelButton"
+                            Content="{i18n:Loc InstanceDeleteDialog, Cancel}"
+                            IsCancel="True"
+                            IsDefault="True"
+                            Style="{StaticResource Secondary}"
+                            Margin="0,0,10,0"/>
+                    <Button x:Name="ConfirmButton"
+                            Content="{i18n:Loc InstanceDeleteDialog, ConfirmDelete}"
+                            Command="{Binding ConfirmDeleteCommand}"
+                            Style="{StaticResource Danger}"
+                            local:IconHelper.Icon="{StaticResource IconTrash}"
+                            Margin="0"/>
+                </StackPanel>
+            </Border>
         </StackPanel>
+        </Border>
     </Border>
 </Window>

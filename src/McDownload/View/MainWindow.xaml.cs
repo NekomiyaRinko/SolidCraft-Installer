@@ -7,7 +7,9 @@ using System.Windows.Interop;
 using System.Windows.Threading;
 using McDownload.i18n;
 using McDownload.ViewModel;
+
 namespace McDownload.View;
+
 public partial class MainWindow : Window
 {
     private MainWindowViewModel? _model;
@@ -30,6 +32,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        UpdateWindowChromeState();
+        StateChanged += (_, _) => UpdateWindowChromeState();
         _dragWatch.Tick += (_, _) =>
         {
             nint handle = new WindowInteropHelper(this).Handle;
@@ -51,25 +55,47 @@ public partial class MainWindow : Window
         Closed += (_, _) =>
         {
             if (_model is not null)
-             { _model.Instances.PropertyChanged -= InstancesChanged; _model.Settings.PropertyChanged -= SettingsChanged; }
+            { _model.Instances.PropertyChanged -= InstancesChanged; _model.Settings.PropertyChanged -= SettingsChanged; }
             _model?.Download.Modpacks.Reset();
-             _model = null;
+            _model = null;
             HideModpackDrag();
         };
     }
 
+    private void UpdateWindowChromeState()
+    {
+        bool maximized = WindowState == WindowState.Maximized;
+        WindowRootBorder.Padding = maximized ? new Thickness(7) : new Thickness(0);
+        MaximizeGlyph.Visibility = maximized ? Visibility.Collapsed : Visibility.Visible;
+        RestoreGlyph.Visibility = maximized ? Visibility.Visible : Visibility.Collapsed;
+    }
+
+    private void MinimizeWindow(object sender, RoutedEventArgs e) => SystemCommands.MinimizeWindow(this);
+
+    private void ToggleMaximizeWindow(object sender, RoutedEventArgs e)
+    {
+        if (WindowState == WindowState.Maximized) SystemCommands.RestoreWindow(this);
+        else SystemCommands.MaximizeWindow(this);
+    }
+
+    private void CloseWindow(object sender, RoutedEventArgs e) => Close();
+
     internal Task DropImport { get; private set; } = Task.CompletedTask;
+
     private void HideModpackDrag()
     {
         _dragWatch.Stop();
         ModpackDragOverlay.Visibility = Visibility.Collapsed;
     }
+
     internal void CheckModpackDrag(bool overWindow, bool dragging)
     {
         if (!overWindow || !dragging || _model?.CanDropModpack != true) HideModpackDrag();
     }
+
     private static string[] DroppedFiles(IDataObject data) => data.GetDataPresent(DataFormats.FileDrop) &&
         data.GetData(DataFormats.FileDrop) is string[] paths ? paths : Array.Empty<string>();
+
     private void WindowDragOver(object sender, DragEventArgs e)
     {
         if (!e.Data.GetDataPresent(DataFormats.FileDrop)) { HideModpackDrag(); return; }
@@ -84,10 +110,12 @@ public partial class MainWindow : Window
         else HideModpackDrag();
         e.Handled = true;
     }
+
     private void WindowDragLeave(object sender, DragEventArgs e)
     {
         HideModpackDrag();
     }
+
     private async void WindowDrop(object sender, DragEventArgs e)
     {
         HideModpackDrag();

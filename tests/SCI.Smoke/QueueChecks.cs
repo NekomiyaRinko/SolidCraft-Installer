@@ -83,8 +83,8 @@ internal static class QueueChecks
         var taskView = Find<TaskView>(window).Single();
         var activeCard = Find<Border>(taskView).Single(x => x.Name == "TaskCard" && ReferenceEquals(x.DataContext, firstItem));
         var pendingCard = Find<Border>(taskView).Single(x => x.Name == "TaskCard" && ReferenceEquals(x.DataContext, secondItem));
-        check(((SolidColorBrush)activeCard.Background).Color == Color.FromRgb(233, 242, 253) &&
-            ((SolidColorBrush)pendingCard.Background).Color == Color.FromRgb(233, 237, 242) &&
+        check(((SolidColorBrush)activeCard.Background).Color == Color.FromRgb(18, 34, 32) &&
+            ((SolidColorBrush)pendingCard.Background).Color == Color.FromRgb(17, 21, 30) &&
             !Find<ProgressBar>(pendingCard).Any(x => x.IsVisible) &&
             !Find<Expander>(pendingCard).Any(x => x.IsVisible),
             "running task is colored while waiting tasks are gray and hide detailed progress");
@@ -149,7 +149,7 @@ internal static class QueueChecks
         var downloadView = Find<DownloadView>(window).Single();
         check(((Border)downloadView.FindName("DownloadOverlay")).IsVisible &&
             ((TextBlock)window.FindName("TaskAddedNotice")).IsVisible &&
-            ((SolidColorBrush)((Button)window.FindName("OpenTasksButton")).Background).Color == Color.FromRgb(25, 118, 210),
+            ((SolidColorBrush)((Button)window.FindName("OpenTasksButton")).Background).Color == Color.FromRgb(5, 150, 105),
             "submission overlay and highlighted task queue notice are wired to the visible interface");
         capture("SCI-download-submitted", null);
         await model.NavigateCommand.ExecuteAsync("Settings");

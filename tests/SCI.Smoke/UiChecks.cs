@@ -51,14 +51,14 @@ internal static class UiChecks
 
         await model.Instances.RefreshAsync();
         window.UpdateLayout();
-        check(details.IsVisible && detailColumn.ActualWidth == 300, "selecting an instance restores details");
+        check(details.IsVisible && detailColumn.ActualWidth == 340, "selecting an instance restores details");
         var list = (ListBox)instances.FindName("InstanceList");
         var item = (ListBoxItem)list.ItemContainerGenerator.ContainerFromItem(model.Instances.SelectedInstance);
         var selection = Find<Border>(item).First();
         check(item.ActualHeight is > 70 and < 130 && Math.Abs(selection.ActualHeight - item.ActualHeight) < 1,
             "selection background follows compact instance card height");
         var delete = Find<Button>(instances).Single(x => Equals(x.Content, "删除实例"));
-        check(((SolidColorBrush)delete.Background).Color == Color.FromRgb(188, 48, 48) &&
+        check(((SolidColorBrush)delete.Background).Color == Color.FromRgb(220, 38, 38) &&
             ((SolidColorBrush)delete.Foreground).Color == Colors.White, "delete action has red background and white text");
         capture("SCI-instances-compact", null);
         model.Instances.SelectedInstance = null;
@@ -197,7 +197,7 @@ internal static class UiChecks
         window.Width = 820; window.Height = 620;
         await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
         window.UpdateLayout();
-        check(details.ActualWidth == 300 && list.ActualWidth > 250, "compact instance layout fits the minimum window size");
+        check(details.ActualWidth == 340 && list.ActualWidth > 250, "compact instance layout fits the minimum window size");
         capture("SCI-instances-small", null);
         model.OpenTasksCommand.Execute(null);
         window.UpdateLayout();

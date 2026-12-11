@@ -1,30 +1,406 @@
-<Window x:Class="McDownload.View.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:local="clr-namespace:McDownload.View" xmlns:i18n="clr-namespace:McDownload.i18n" Style="{StaticResource {x:Type Window}}" Title="{i18n:Loc MainWindowView, Title}" Width="1120" Height="780" MinWidth="820" MinHeight="620" AllowDrop="True" PreviewDragOver="WindowDragOver" PreviewDrop="WindowDrop" PreviewDragLeave="WindowDragLeave">
-    <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="180"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-        <Border Background="#EAF0F7" Padding="16,24"><DockPanel LastChildFill="True">
-            <Button x:Name="OpenTasksButton" DockPanel.Dock="Bottom" Command="{Binding OpenTasksCommand}" CommandParameter="Tasks" Style="{StaticResource NavigationButton}" Margin="0">
-                <StackPanel><TextBlock Text="{i18n:Loc MainWindowView, TaskQueue}"/><TextBlock x:Name="TaskAddedNotice" Text="{i18n:Loc MainWindowView, TaskAdded}" FontWeight="SemiBold" Margin="0,5,0,0" Visibility="{Binding State.HasTaskNotification, Converter={StaticResource BoolVisibility}}"/><TextBlock Text="{Binding State.QueueSummary}" FontSize="11" Margin="0,5,0,0" MaxWidth="116" TextTrimming="CharacterEllipsis"/><TextBlock Text="{Binding State.Status}" FontSize="11" Margin="0,5,0,0" MaxWidth="116" TextTrimming="CharacterEllipsis"/></StackPanel>
-            </Button>
-            <StackPanel><TextBlock Text="{i18n:Loc MainWindowView, ProductAbbreviation}" FontSize="28" Foreground="{StaticResource Accent}" FontWeight="Bold"/><TextBlock Text="{i18n:Loc MainWindowView, ProductName}" Margin="0,4,0,30" FontSize="12"/>
-                <Button Content="{i18n:Loc MainWindowView, Instances}" Command="{Binding NavigateCommand}" CommandParameter="Instances" Style="{StaticResource NavigationButton}"/><Button Content="{i18n:Loc MainWindowView, DownloadGame}" Command="{Binding NavigateCommand}" CommandParameter="Download" Style="{StaticResource NavigationButton}"/><Button Content="{i18n:Loc MainWindowView, Settings}" Command="{Binding NavigateCommand}" CommandParameter="Settings" Style="{StaticResource NavigationButton}"/><Button Content="{i18n:Loc MainWindowView, About}" Command="{Binding NavigateCommand}" CommandParameter="About" Style="{StaticResource NavigationButton}"/>
-            </StackPanel>
-        </DockPanel></Border>
-        <Grid Grid.Column="1" Margin="24">
-            <local:AboutView><local:AboutView.Style><Style TargetType="local:AboutView"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding CurrentPage}" Value="About"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></local:AboutView.Style></local:AboutView>
-            <local:LicensesView DataContext="{Binding Licenses}"><local:LicensesView.Style><Style TargetType="local:LicensesView"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="Licenses"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></local:LicensesView.Style></local:LicensesView>
-            <local:ProjectLicenseView DataContext="{Binding Licenses}"><local:ProjectLicenseView.Style><Style TargetType="local:ProjectLicenseView"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="ProjectLicense"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></local:ProjectLicenseView.Style></local:ProjectLicenseView>
-            <local:InstanceListView DataContext="{Binding Instances}"><local:InstanceListView.Style><Style TargetType="local:InstanceListView"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="Instances"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></local:InstanceListView.Style></local:InstanceListView>
-            <local:DownloadView DataContext="{Binding Download}"><local:DownloadView.Style><Style TargetType="local:DownloadView"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="Download"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></local:DownloadView.Style></local:DownloadView>
-            <local:LoaderManageView DataContext="{Binding Download}"><local:LoaderManageView.Style><Style TargetType="local:LoaderManageView"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="Loaders"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></local:LoaderManageView.Style></local:LoaderManageView>
-            <local:SettingsView DataContext="{Binding Settings}"><local:SettingsView.Style><Style TargetType="local:SettingsView"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="Settings"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></local:SettingsView.Style></local:SettingsView>
-            <local:TaskView><local:TaskView.Style><Style TargetType="local:TaskView"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding CurrentPage}" Value="Tasks"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></local:TaskView.Style></local:TaskView>
-            <local:ModpackResumeView DataContext="{Binding ModpackResume}"><local:ModpackResumeView.Style><Style TargetType="local:ModpackResumeView"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers><DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="ModpackResume"><Setter Property="Visibility" Value="Visible"/></DataTrigger></Style.Triggers></Style></local:ModpackResumeView.Style></local:ModpackResumeView>
+<Window x:Class="McDownload.View.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:McDownload.View"
+        xmlns:i18n="clr-namespace:McDownload.i18n"
+        Style="{StaticResource {x:Type Window}}"
+        Title="{i18n:Loc MainWindowView, Title}"
+        Width="1120" Height="780"
+        MinWidth="820" MinHeight="620"
+        ResizeMode="CanResize"
+        AllowDrop="True"
+        PreviewDragOver="WindowDragOver"
+        PreviewDrop="WindowDrop"
+        PreviewDragLeave="WindowDragLeave">
+    <WindowChrome.WindowChrome>
+        <WindowChrome CaptionHeight="56"
+                      CornerRadius="12"
+                      GlassFrameThickness="0"
+                      ResizeBorderThickness="6"
+                      UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Border x:Name="WindowRootBorder" Background="{StaticResource CanvasBrush}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="56"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- ==================== TOP STUDIO BAR ==================== -->
+            <Border Grid.Row="0"
+                    Background="{StaticResource ShellBrush}"
+                    BorderBrush="{StaticResource BorderSubtleBrush}"
+                    BorderThickness="0,0,0,1"
+                    Padding="12,0,8,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Brand Emblem & Wordmark -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="28" Height="28"
+                                CornerRadius="8"
+                                Background="{StaticResource AccentTintStrongBrush}"
+                                BorderBrush="{StaticResource AccentBorderBrush}"
+                                BorderThickness="1">
+                            <Viewbox Width="17" Height="17">
+                                <Canvas Width="24" Height="24">
+                                    <Path Data="{StaticResource IconSciCubeTop}" Fill="{StaticResource AccentTextBrush}"/>
+                                    <Path Data="{StaticResource IconSciCubeLeft}" Fill="{StaticResource Accent}"/>
+                                    <Path Data="{StaticResource IconSciCubeRight}" Fill="{StaticResource AccentBrightBrush}"/>
+                                </Canvas>
+                            </Viewbox>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center" Margin="8,0,0,0">
+                            <TextBlock Text="{i18n:Loc MainWindowView, ProductAbbreviation}"
+                                       FontSize="14"
+                                       FontWeight="Bold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"/>
+                            <TextBlock Text="{i18n:Loc MainWindowView, ProductName}"
+                                       FontSize="10"
+                                       Foreground="{StaticResource TextMutedBrush}"
+                                       Margin="0,-1,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Centered Floating Segmented Pill Navigation -->
+                    <Border Grid.Column="1"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Background="{StaticResource SurfaceInsetBrush}"
+                            BorderBrush="{StaticResource BorderSubtleBrush}"
+                            BorderThickness="1"
+                            CornerRadius="11"
+                            Padding="3"
+                            Margin="6,0"
+                            WindowChrome.IsHitTestVisibleInChrome="True">
+                        <StackPanel Orientation="Horizontal">
+                            <Button Content="{i18n:Loc MainWindowView, Instances}"
+                                    Command="{Binding NavigateCommand}"
+                                    CommandParameter="Instances"
+                                    Style="{StaticResource NavigationButton}"
+                                    local:IconHelper.Icon="{StaticResource IconInstances}"
+                                    Margin="0,0,1,0"/>
+                            <Button Content="{i18n:Loc MainWindowView, DownloadGame}"
+                                    Command="{Binding NavigateCommand}"
+                                    CommandParameter="Download"
+                                    Style="{StaticResource NavigationButton}"
+                                    local:IconHelper.Icon="{StaticResource IconDownload}"
+                                    Margin="0,0,1,0"/>
+                            <Button Content="{i18n:Loc MainWindowView, Settings}"
+                                    Command="{Binding NavigateCommand}"
+                                    CommandParameter="Settings"
+                                    Style="{StaticResource NavigationButton}"
+                                    local:IconHelper.Icon="{StaticResource IconSettings}"
+                                    Margin="0,0,1,0"/>
+                            <Button Content="{i18n:Loc MainWindowView, About}"
+                                    Command="{Binding NavigateCommand}"
+                                    CommandParameter="About"
+                                    Style="{StaticResource NavigationButton}"
+                                    local:IconHelper.Icon="{StaticResource IconAbout}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Right Live Activity Pill & Window Caption Controls -->
+                    <StackPanel Grid.Column="2"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Center"
+                                WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Border Background="{StaticResource SurfaceInsetBrush}"
+                                BorderBrush="{StaticResource BorderSubtleBrush}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="2">
+                            <Button x:Name="OpenTasksButton"
+                                    Command="{Binding OpenTasksCommand}"
+                                    CommandParameter="Tasks"
+                                    Style="{StaticResource NavigationButton}"
+                                    MinHeight="34"
+                                    Padding="8,2"
+                                    local:IconHelper.CornerRadius="8"
+                                    ToolTip="{Binding State.Status}">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse Width="6" Height="6" VerticalAlignment="Center" Margin="0,0,6,0">
+                                        <Ellipse.Style>
+                                            <Style TargetType="Ellipse">
+                                                <Setter Property="Fill" Value="{StaticResource TextSubtleBrush}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding State.IsBusy}" Value="True">
+                                                        <Setter Property="Fill" Value="{StaticResource AccentTextBrush}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding State.HasTaskNotification}" Value="True">
+                                                        <Setter Property="Fill" Value="{StaticResource TextOnAccentBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Ellipse.Style>
+                                    </Ellipse>
+                                    <StackPanel VerticalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock Text="{i18n:Loc MainWindowView, TaskQueue}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       VerticalAlignment="Center"/>
+                                            <Border Background="#2EFFFFFF"
+                                                    CornerRadius="4"
+                                                    Padding="5,1"
+                                                    Margin="6,0,0,0"
+                                                    VerticalAlignment="Center"
+                                                    Visibility="{Binding State.HasTaskNotification, Converter={StaticResource BoolVisibility}}">
+                                                <TextBlock x:Name="TaskAddedNotice"
+                                                           Text="{i18n:Loc MainWindowView, TaskAdded}"
+                                                           FontSize="10"
+                                                           FontWeight="SemiBold"
+                                                           Visibility="{Binding State.HasTaskNotification, Converter={StaticResource BoolVisibility}}"/>
+                                            </Border>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" Margin="0,1,0,0">
+                                            <TextBlock Text="{Binding State.QueueSummary}"
+                                                       FontSize="10"
+                                                       Opacity="0.82"
+                                                       MaxWidth="92"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                            <TextBlock Text="{Binding State.Status}"
+                                                       FontSize="10"
+                                                       Opacity="0.68"
+                                                       Margin="4,0,0,0"
+                                                       MaxWidth="50"
+                                                       TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Button>
+                        </Border>
+
+                        <Border Width="1" Height="20"
+                                Background="{StaticResource BorderSubtleBrush}"
+                                Margin="6,0,3,0"
+                                VerticalAlignment="Center"/>
+
+                        <Button Style="{StaticResource WindowCaptionButton}" Click="MinimizeWindow">
+                            <Path Data="{StaticResource IconWinMinimize}"
+                                  Width="11" Height="11"
+                                  Stretch="Uniform"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.3"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"/>
+                        </Button>
+                        <Button Style="{StaticResource WindowCaptionButton}" Click="ToggleMaximizeWindow">
+                            <Grid Width="11" Height="11">
+                                <Path x:Name="MaximizeGlyph"
+                                      Data="{StaticResource IconWinMaximize}"
+                                      Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      StrokeThickness="1.3"
+                                      StrokeLineJoin="Round"/>
+                                <Path x:Name="RestoreGlyph"
+                                      Data="{StaticResource IconWinRestore}"
+                                      Stretch="Uniform"
+                                      Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                      StrokeThickness="1.3"
+                                      StrokeLineJoin="Round"
+                                      Visibility="Collapsed"/>
+                            </Grid>
+                        </Button>
+                        <Button Style="{StaticResource WindowCloseButton}" Click="CloseWindow">
+                            <Path Data="{StaticResource IconWinClose}"
+                                  Width="10" Height="10"
+                                  Stretch="Uniform"
+                                  Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}"
+                                  StrokeThickness="1.4"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ==================== MAIN WORKSPACE VIEWPORT ==================== -->
+            <Grid Grid.Row="1">
+                <Border Background="{StaticResource AccentGlowBrush}"
+                        Height="240"
+                        VerticalAlignment="Top"
+                        IsHitTestVisible="False"/>
+
+                <Grid Margin="28,22,28,24">
+                    <local:AboutView>
+                        <local:AboutView.Style>
+                            <Style TargetType="local:AboutView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentPage}" Value="About">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </local:AboutView.Style>
+                    </local:AboutView>
+                    <local:LicensesView DataContext="{Binding Licenses}">
+                        <local:LicensesView.Style>
+                            <Style TargetType="local:LicensesView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="Licenses">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </local:LicensesView.Style>
+                    </local:LicensesView>
+                    <local:ProjectLicenseView DataContext="{Binding Licenses}">
+                        <local:ProjectLicenseView.Style>
+                            <Style TargetType="local:ProjectLicenseView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="ProjectLicense">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </local:ProjectLicenseView.Style>
+                    </local:ProjectLicenseView>
+                    <local:InstanceListView DataContext="{Binding Instances}">
+                        <local:InstanceListView.Style>
+                            <Style TargetType="local:InstanceListView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="Instances">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </local:InstanceListView.Style>
+                    </local:InstanceListView>
+                    <local:DownloadView DataContext="{Binding Download}">
+                        <local:DownloadView.Style>
+                            <Style TargetType="local:DownloadView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="Download">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </local:DownloadView.Style>
+                    </local:DownloadView>
+                    <local:LoaderManageView DataContext="{Binding Download}">
+                        <local:LoaderManageView.Style>
+                            <Style TargetType="local:LoaderManageView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="Loaders">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </local:LoaderManageView.Style>
+                    </local:LoaderManageView>
+                    <local:SettingsView DataContext="{Binding Settings}">
+                        <local:SettingsView.Style>
+                            <Style TargetType="local:SettingsView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="Settings">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </local:SettingsView.Style>
+                    </local:SettingsView>
+                    <local:TaskView>
+                        <local:TaskView.Style>
+                            <Style TargetType="local:TaskView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding CurrentPage}" Value="Tasks">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </local:TaskView.Style>
+                    </local:TaskView>
+                    <local:ModpackResumeView DataContext="{Binding ModpackResume}">
+                        <local:ModpackResumeView.Style>
+                            <Style TargetType="local:ModpackResumeView">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding DataContext.CurrentPage, RelativeSource={RelativeSource AncestorType=Window}}" Value="ModpackResume">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </local:ModpackResumeView.Style>
+                    </local:ModpackResumeView>
+                </Grid>
+            </Grid>
+
+            <!-- ==================== MODAL BACKDROPS ==================== -->
+            <Border x:Name="DeleteOverlay"
+                    Grid.RowSpan="2"
+                    Background="{StaticResource ScrimBrush}"
+                    Visibility="{Binding Instances.IsDeleteConfirmationVisible, Converter={StaticResource BoolVisibility}}"/>
+            <Border x:Name="LogDeleteOverlay"
+                    Grid.RowSpan="2"
+                    Background="{StaticResource ScrimBrush}"
+                    Visibility="{Binding Settings.IsLogDeleteConfirmationVisible, Converter={StaticResource BoolVisibility}}"/>
+            <Border Grid.RowSpan="2"
+                    Background="{StaticResource ScrimBrush}"
+                    Visibility="{Binding Settings.IsExternalLinkConfirmationVisible, Converter={StaticResource BoolVisibility}}"/>
+
+            <!-- ==================== MODPACK DRAG-AND-DROP OVERLAY ==================== -->
+            <Grid x:Name="ModpackDragOverlay"
+                  Grid.RowSpan="2"
+                  Background="{StaticResource DragOverlayBrush}"
+                  Visibility="Collapsed"
+                  IsHitTestVisible="False">
+                <Rectangle Margin="24"
+                           Stroke="{StaticResource AccentBrightBrush}"
+                           StrokeThickness="2"
+                           StrokeDashArray="6,4"
+                           RadiusX="16"
+                           RadiusY="16"/>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Border Width="72" Height="72"
+                            CornerRadius="36"
+                            Background="{StaticResource AccentTintStrongBrush}"
+                            BorderBrush="{StaticResource AccentBrightBrush}"
+                            BorderThickness="1.5"
+                            HorizontalAlignment="Center"
+                            Margin="0,0,0,20">
+                        <Viewbox Width="32" Height="32">
+                            <Path Data="{StaticResource IconUpload}"
+                                  Width="24" Height="24"
+                                  Stroke="{StaticResource AccentTextBrush}"
+                                  StrokeThickness="1.9"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  StrokeLineJoin="Round"/>
+                        </Viewbox>
+                    </Border>
+                    <TextBlock Text="{i18n:Loc MainWindowView, DropToImport}"
+                               FontSize="24"
+                               FontWeight="SemiBold"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               HorizontalAlignment="Center"/>
+                    <Border Background="{StaticResource SurfaceBrush}"
+                            BorderBrush="{StaticResource AccentBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Padding="14,6"
+                            Margin="0,14,0,0"
+                            HorizontalAlignment="Center">
+                        <TextBlock Text="{i18n:Loc MainWindowView, ModpackFormats}"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource AccentTextBrush}"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
         </Grid>
-        <Border x:Name="DeleteOverlay" Grid.ColumnSpan="2" Background="#59000000" Visibility="{Binding Instances.IsDeleteConfirmationVisible, Converter={StaticResource BoolVisibility}}"/>
-        <Border x:Name="LogDeleteOverlay" Grid.ColumnSpan="2" Background="#59000000" Visibility="{Binding Settings.IsLogDeleteConfirmationVisible, Converter={StaticResource BoolVisibility}}"/>
-        <Border Grid.ColumnSpan="2" Background="#59000000" Visibility="{Binding Settings.IsExternalLinkConfirmationVisible, Converter={StaticResource BoolVisibility}}"/>
-        <Grid x:Name="ModpackDragOverlay" Grid.ColumnSpan="2" Background="#EAF3F8FE" Visibility="Collapsed" IsHitTestVisible="False">
-            <Rectangle Margin="20" Stroke="{StaticResource Accent}" StrokeThickness="2" StrokeDashArray="5,4" RadiusX="5" RadiusY="5"/>
-            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"><TextBlock Text="{i18n:Loc MainWindowView, DropToImport}" FontSize="23" FontWeight="SemiBold" Foreground="{StaticResource Accent}" HorizontalAlignment="Center"/><TextBlock Text="{i18n:Loc MainWindowView, ModpackFormats}" Foreground="#65758A" Margin="0,12,0,0" HorizontalAlignment="Center"/></StackPanel>
-        </Grid>
-    </Grid>
+    </Border>
 </Window>

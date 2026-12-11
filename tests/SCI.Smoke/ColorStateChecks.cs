@@ -105,45 +105,45 @@ internal static class ColorStateChecks
                 row[4].IsEnabled = false;
             }
             window.UpdateLayout();
-            string[][] expected = [["#FFFFFF", "#F0F6FD", "#FFFFFF", "#E2EEFB"],
-                ["#1976D2", "#1565B0", "#1976D2", "#0D559F"], ["#BC3030", "#A82A2A", "#BC3030", "#922424"]];
+            string[][] expected = [["#1B2130", "#242D42", "#1B2130", "#161C29"],
+                ["#059669", "#10B981", "#059669", "#047857"], ["#DC2626", "#EF4444", "#DC2626", "#B91C1C"]];
             int type = 0;
             foreach (var row in new[] { ordinary, primary, danger })
             {
                 for (int i = 0; i < 4; i++)
                     check(Is(row[i].Background, expected[type][i]) && Is(Find<Border>(row[i]).First().Background, expected[type][i]),
                         $"button palette {type} state {i} reaches the rendered border");
-                check(Is(row[2].BorderBrush, type == 2 ? "#7E2020" : "#0D47A1"), "button keyboard focus has a distinct border");
+                check(Is(row[2].BorderBrush, type == 2 ? "#FCA5A5" : "#34D399"), "button keyboard focus has a distinct border");
                 type++;
             }
             foreach (var row in new[] { items, choices })
             {
-                check(Is(row[1].Background, "#F0F6FD") && Is(row[2].Background, "#1976D2") && Is(row[2].Foreground, "#FFFFFF") &&
-                    Is(row[3].Background, "#1565B0"), "list and dropdown hover, selected and selected-hover remain distinct");
+                check(Is(row[1].Background, "#242D42") && Is(row[2].Background, "#059669") && Is(row[2].Foreground, "#FFFFFF") &&
+                    Is(row[3].Background, "#10B981"), "list and dropdown hover, selected and selected-hover remain distinct");
             }
-            check(Is(toggles[2].Background, "#1976D2") && Is(toggles[2].Foreground, "#FFFFFF") && Is(toggles[3].Background, "#0D559F"),
+            check(Is(toggles[2].Background, "#059669") && Is(toggles[2].Foreground, "#FFFFFF") && Is(toggles[3].Background, "#047857"),
                 "toggle checked and pressed states use the accent palette");
-            check(Is(inputs[2].BorderBrush, "#1976D2") && Is(inputs[3].BorderBrush, "#BC3030") &&
-                Is(((TextBox)inputs[2]).SelectionBrush, "#1976D2") && Is(((TextBox)inputs[2]).SelectionTextBrush, "#FFFFFF"),
-                "input validation stays red while focused, and text selection uses blue and white");
+            check(Is(inputs[2].BorderBrush, "#10B981") && Is(inputs[3].BorderBrush, "#DC2626") &&
+                Is(((TextBox)inputs[2]).SelectionBrush, "#059669") && Is(((TextBox)inputs[2]).SelectionTextBrush, "#FFFFFF"),
+                "input validation stays red while focused, and text selection uses emerald and white");
             foreach (var row in new[] { ordinary, primary, danger, items, choices, toggles, inputs })
-                check(Is(row[4].Background, "#EDF1F5") && Is(row[4].Foreground, "#748397"),
+                check(Is(row[4].Background, "#121620") && Is(row[4].Foreground, "#5A667C"),
                     "disabled palette overrides hover, pressed or selected states");
             var comboToggle = (ToggleButton)combos[4].Template.FindName("DropDownToggle", combos[4]);
-            check(Is(comboToggle.Background, "#EDF1F5") && Is(comboToggle.Foreground, "#748397") && Is(combos[4].Foreground, "#748397"),
+            check(Is(comboToggle.Background, "#121620") && Is(comboToggle.Foreground, "#5A667C") && Is(combos[4].Foreground, "#5A667C"),
                 "disabled dropdown surface, arrow and text use the disabled palette");
-            check(Is(thumbs[0].Background, "#BACADD") && Is(thumbs[1].Background, "#8BA6C2") && Is(thumbs[3].Background, "#6D91B5") &&
-                Is(thumbs[4].Background, "#D3DDE9"), "scroll thumb default, hover, dragging and disabled colors are distinct");
-            check(Is(expanders[1].Background, "#F0F6FD") && Is(expanders[2].Background, "#E2EEFB") &&
-                Is(expanders[3].Background, "#D2E5F9") && expanders[4].Opacity == .45,
+            check(Is(thumbs[0].Background, "#334155") && Is(thumbs[1].Background, "#475569") && Is(thumbs[3].Background, "#64748B") &&
+                Is(thumbs[4].Background, "#1E2536"), "scroll thumb default, hover, dragging and disabled colors are distinct");
+            check(Is(expanders[1].Background, "#242D42") && Is(expanders[2].Background, "#182234") &&
+                Is(expanders[3].Background, "#131B2B") && expanders[4].Opacity == .45,
                 "expander hover, expanded, pressed and disabled colors are defined");
             foreach (string style in new[] { "Secondary", "MutedButton" })
             {
                 var button = new Button { Style = (Style)owner.FindResource(style) };
                 State(button, UIElement.IsMouseOverProperty, true);
-                check(Is(button.Background, "#F0F6FD"), "secondary action retains hover feedback: " + style);
+                check(Is(button.Background, "#242D42"), "secondary action retains hover feedback: " + style);
                 button.IsEnabled = false;
-                check(Is(button.Background, "#EDF1F5") && Is(button.Foreground, "#748397"), "secondary action retains disabled feedback: " + style);
+                check(Is(button.Background, "#121620") && Is(button.Foreground, "#5A667C"), "secondary action retains disabled feedback: " + style);
             }
             var openCombo = (ComboBox)combos[3];
             var popup = (Popup)openCombo.Template.FindName("PART_Popup", openCombo);
@@ -152,8 +152,8 @@ internal static class ColorStateChecks
             openCombo.IsDropDownOpen = true;
             await window.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
             var openToggle = (ToggleButton)openCombo.Template.FindName("DropDownToggle", openCombo);
-            check(Is(openToggle.Background, "#F0F6FD") && Is(openToggle.BorderBrush, "#1976D2") &&
-                Is(openToggle.Foreground, "#1976D2"), "opened dropdown preserves its blue arrow, border and light surface");
+            check(Is(openToggle.Background, "#1B2130") && Is(openToggle.BorderBrush, "#10B981") &&
+                Is(openToggle.Foreground, "#34D399"), "opened dropdown preserves its emerald arrow, border and elevated surface");
             openCombo.IsDropDownOpen = false;
             await closed.Task.WaitAsync(TimeSpan.FromSeconds(5));
             capture("SCI-color-states", window);
@@ -172,16 +172,16 @@ internal static class ColorStateChecks
                 var selected = navigation.Where(x => x.Tag is true).ToArray();
                 string expectedPage = page == "Loaders" ? "Instances" : page is "Licenses" or "ProjectLicense" ? "About" : page;
                 check(selected.Length == 1 && Equals(selected[0].CommandParameter, expectedPage) &&
-                    Is(selected[0].Background, "#1976D2") && Is(selected[0].Foreground, "#FFFFFF"), "exactly one navigation entry identifies page " + page);
+                    Is(selected[0].Background, "#059669") && Is(selected[0].Foreground, "#FFFFFF"), "exactly one navigation entry identifies page " + page);
                 var current = selected[0];
                 try
                 {
                     State(current, UIElement.IsMouseOverProperty, true);
-                    check(Is(current.Background, "#1565B0"), "active navigation retains hover feedback");
+                    check(Is(current.Background, "#10B981"), "active navigation retains hover feedback");
                     State(current, ButtonBase.IsPressedProperty, true);
-                    check(Is(current.Background, "#0D559F"), "active navigation retains pressed feedback");
+                    check(Is(current.Background, "#047857"), "active navigation retains pressed feedback");
                     current.IsEnabled = false;
-                    check(Is(current.Background, "#EDF1F5") && Is(current.Foreground, "#748397"), "disabled navigation overrides the active state");
+                    check(Is(current.Background, "#121620") && Is(current.Foreground, "#5A667C"), "disabled navigation overrides the active state");
                 }
                 finally
                 {
@@ -194,8 +194,11 @@ internal static class ColorStateChecks
             await owner.Dispatcher.InvokeAsync(() => { }, DispatcherPriority.ApplicationIdle);
             owner.UpdateLayout();
             var selectedItem = Find<ListBoxItem>(Find<InstanceListView>(owner).Single()).Single(x => x.IsSelected);
-            check(Is(selectedItem.Background, "#1976D2") && Find<TextBlock>(selectedItem).All(x => Is(x.Foreground, "#FFFFFF")),
-                "all selected instance labels inherit readable white text");
+            var selectedLabels = Find<TextBlock>(selectedItem).Where(x => x.IsVisible).ToArray();
+            check(Is(selectedItem.Background, "#122922") && Is(selectedItem.BorderBrush, "#10B981") &&
+                Is(selectedItem.Foreground, "#FFFFFF") && selectedLabels.Any(x => Is(x.Foreground, "#FFFFFF")) &&
+                selectedLabels.All(x => x.Foreground is SolidColorBrush b && Math.Max(b.Color.R, Math.Max(b.Color.G, b.Color.B)) >= 0x80),
+                "selected instance card uses emerald highlight surface and readable high-contrast labels");
             capture("SCI-selected-instance", owner);
         }
         finally { model.CurrentPage = previous; }

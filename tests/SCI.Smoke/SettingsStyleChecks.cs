@@ -249,7 +249,7 @@ internal static class SettingsStyleChecks
                 check(dialog.WindowStartupLocation == WindowStartupLocation.CenterOwner && cancel.IsDefault && cancel.IsCancel &&
                     Keyboard.FocusedElement == cancel && !IsWindowEnabled(new WindowInteropHelper(window).Handle),
                     "log deletion uses an owned centered modal with cancel as the safe default");
-                check(((SolidColorBrush)confirm.Background).Color == Color.FromRgb(188, 48, 48) &&
+                check(((SolidColorBrush)confirm.Background).Color == Color.FromRgb(220, 38, 38) &&
                     ((SolidColorBrush)confirm.Foreground).Color == Colors.White, "log deletion confirmation keeps the shared red-white danger style");
                 capture("SCI-log-delete", dialog);
                 Invoke(cancel);
